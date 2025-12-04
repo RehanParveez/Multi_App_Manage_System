@@ -1,0 +1,19 @@
+{% extends "university/base.html" %}
+
+{% block content %}
+<h3>Instructor List</h3>
+
+<a href="{% url 'instructor_create' %}">Add Instructor</a>
+
+<ul>
+    {% for i in instructor %}
+        <li>
+            {{ i.name }} {{ i.phone }} 
+            <a href="{% url 'instructor_update' i.id %}">UpdaTE</a><br>
+            <a href="{% url 'instructor_delete' i.id %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
+

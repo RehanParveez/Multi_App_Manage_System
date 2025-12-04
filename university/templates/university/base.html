@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University App</title>
+</head>
+<body>
+    <h2>University Management System</h2>
+    <nav>
+        <a href="{% url 'instructor_list' %}">Instructor</a><br>
+        <a href="{% url 'student_list' %}">Student</a><br>
+        <a href="{% url 'course_list' %}">Course</a><br>
+        <a href="{% url 'enrollment_list' %}">Enrollment</a><br>
+    </nav>
+    <hr>
+    <br>
+    {% block content %}{% endblock %}
+
+</body>
+</html>

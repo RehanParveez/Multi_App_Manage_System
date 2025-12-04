@@ -1,0 +1,17 @@
+{% extends "university/base.html" %}
+
+{% block content %}
+<h3>Enrollment List</h3>
+
+<a href="{% url 'enrollment_create' %}">Add Enrollment</a>
+
+<ul>
+    {% for e in enrollment %}
+        <li>
+            {{ e.student.name }} {{ e.course.name }}
+            <a href="{% url 'enrollment_delete' e.id %}">Delete</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
