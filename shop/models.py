@@ -15,4 +15,7 @@ class Order(models.Model):
     quantity = models.IntegerField()
     date = models.DateTimeField(auto_now_add=True)
     
+    def __str__(self):
+        return f"{self.quantity} {self.product.name}"
+    
     

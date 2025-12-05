@@ -12,7 +12,7 @@ urlpatterns = [
     path('studentupdate/<int:pk>/', student_update, name='student_update'),
     path('studentdelete/<int:pk>/', student_delete, name='student_delete'),
     
-    path('course/', course_list, name='student_list'),
+    path('course/', course_list, name='course_list'),
     path('coursecreate/', course_create, name='course_create'),
     path('courseupdate/<int:pk>/', course_update, name='course_update'),
     path('coursedelete/<int:pk>/', course_delete, name='course_delete'),

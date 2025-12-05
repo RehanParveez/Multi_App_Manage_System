@@ -1,5 +1,4 @@
 from django import forms
-from django import forms
 from shop.models import Products, Order
 
 class ProductForm(forms.ModelForm):
