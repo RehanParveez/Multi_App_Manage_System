@@ -1,0 +1,12 @@
+{% extends "university/parent.html" %}
+
+{% block content %}
+<h2>Delete this Enrollment?</h2>
+<p>{{ e.name }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+    <a href="{% url 'enrollment_list' %}">Cancel</a>
+</form>
+{% endblock %}

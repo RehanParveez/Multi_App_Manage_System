@@ -1,6 +1,9 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from university.models import Instructor, Student, Course, Enrollment
 from university.forms import InstructorForm, StudentForm, CourseForm, EnrollmentForm
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+
 
 
 # Function Based Views
@@ -136,7 +139,110 @@ from university.forms import InstructorForm, StudentForm, CourseForm, Enrollment
     
 # Class Based Views
 
+class InstructorListView(ListView):
+    template_name = 'university/instructor_list.html'
+    model = Instructor
+    context_object_name = 'instructor'
+    
+class InstructorCreateView(CreateView):
+    template_name = 'university/instructor_form.html'
+    model = Instructor
+    form_class = InstructorForm
+    success_url = reverse_lazy('instructor_list')
+    
+class InstructorUpdateView(UpdateView):
+    template_name = 'university/instructor_form.html'
+    model = Instructor
+    form_class = InstructorForm
+    success_url = reverse_lazy('instrucotr_list')
+    
+class InstructorDeleteView(DeleteView):
+    template_name = 'university/instructor_confirm_delete.html'
+    model = Instructor
+    success_url = reverse_lazy('instructor_list')
+    
+    
+    
+class StudentListView(ListView):
+    template_name = 'university/student_list.html'
+    model = Student
+    context_object_name = 'student'
+    
+class StudentCreateView(CreateView):
+    template_name = 'university/student_form.html'
+    model = Student
+    form_class = StudentForm
+    success_url = reverse_lazy('student_list')
 
+class StudentUpdateView(UpdateView):
+    template_name = 'university/student_form.html'
+    model = Student
+    form_class = StudentForm
+    success_url = reverse_lazy('student_list')
+    
+class StudentDeleteView(DeleteView):
+    template_name = 'university/student_confirm_delete.html'
+    model = Instructor
+    success_url = reverse_lazy('student_list')
+    
+
+
+class CourseListView(ListView):
+    template_name = 'university/course_list.html'
+    model = Course
+    context_object_name = 'course'
+    
+class CourseCreateView(CreateView):
+    template_name = 'university/course_form.html'
+    model = Course
+    form_class = CourseForm
+    success_url = reverse_lazy('course_list')
+    
+class CourseUpdateView(UpdateView):
+    template_name = 'university/course_form.html'
+    model = Course
+    form_class = CourseForm
+    success_url = reverse_lazy('course_list')
+    
+class CourseDeleteView(DeleteView):
+    template_name = 'university/course_confirm_delete.html'
+    model = Course
+    success_url = reverse_lazy('course_list')
+    
+
+
+class EnrollmentListView(ListView):
+    template_name = 'university/enrollment_list.html'
+    model = Enrollment
+    context_object_name = 'enrollment'
+    
+class EnrollmentCreateView(CreateView):
+    template_name = 'university/enrollment_form.html'
+    model = Enrollment
+    form_class = EnrollmentForm
+    success_url = reverse_lazy('enrollment_list')
+    
+class EnrollmentUpdateView(UpdateView):
+    template_name = 'university/enrollment_form.html'
+    model = Enrollment
+    form_class = EnrollmentForm
+    success_url = reverse_lazy('enrollment_list')
+    
+class EnrollmentDeleteView(DeleteView):
+    template_name = 'university/enrollment_confirm_delete.html'
+    model = Enrollment
+    success_url = reverse_lazy('enrollment_list')
+    
+
+    
+    
+    
+
+    
+    
+    
+    
+    
 
 
 

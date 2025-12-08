@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'university',
     'shop',
+    'accounts',
 ]
 
 MIDDLEWARE = [
