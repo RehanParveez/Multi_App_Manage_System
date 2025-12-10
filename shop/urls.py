@@ -23,7 +23,7 @@
 # Urls For CBV
 
 from django.urls import path
-from shop.views import ProductListView, ProductCreateView, ProductUpdateView, ProductDeleteView, IncreaseQuantityView, DecreaseQuantityView, OrderListView, OrderCreateView
+from shop.views import ProductListView, ProductCreateView, ProductUpdateView, ProductDeleteView, IncreaseQuantityView, DecreaseQuantityView, OrderListView, OrderCreateView, DashBoardView, SellingProductView
 
 urlpatterns = [
     path('product/', ProductListView.as_view(), name='product_list'),
@@ -32,6 +32,8 @@ urlpatterns = [
     path('productdelete/<int:pk>/', ProductDeleteView.as_view(), name='product_delete'),
     path('increasequantity/<int:pk>/', IncreaseQuantityView.as_view(), name='product_increase_quantity'),
     path('decreasequantity/<int:pk>/', DecreaseQuantityView.as_view(), name='product_decrease_quantity'),
+    path('sellingproduct/<int:pk>/', SellingProductView.as_view(), name='selling_product'),
+    path('dashboard/', DashBoardView.as_view(), name='dashboard'),
     
     path('order/', OrderListView.as_view(), name='order_list'),
     path('ordercreate/', OrderCreateView.as_view(), name='order_create'),

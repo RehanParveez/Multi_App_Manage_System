@@ -1,9 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, TemplateView
 from django.urls import reverse_lazy
 from django.views import View
 from shop.models import Products, Order
+from django.db.models import Sum, Max, Min, Avg, Count
 from shop.forms import ProductForm, OrderForm
+from django.contrib import messages
 
 # Create your views here.
 # def product_list(request):
@@ -149,6 +151,41 @@ class OrderCreateView(CreateView):
             return self.form_invalid(form)
             
         return super().form_valid(form)
+    
+    
+class DashBoardView(TemplateView):
+    template_name = 'shop/dashboard.html'
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        context['product_stats'] = Products.objects.aggregate(
+            total_products = Count('name'),
+            low_count = Sum('quantity'),
+            avg_price = Avg('price'),
+            high_price = Max('price'),
+            low_price  = Min('price'),
+        )  
+         
+        context['low_stock'] =  Products.objects.filter(quantity__lt=5).count
+        context['orders'] = Order.objects.select_related('product').all()
+        return context
+        
+class SellingProductView(View):
+    def post(self, request, pk):
+        product = get_object_or_404(Products, pk=pk)
+        amount = int(request.POST.get('amount', 1))
+        
+        if 0 < amount <= product.quantity:
+            product.quantity -= amount
+            product.save()
+            messages.success(request, 'your product is sold successfully')
+        else:
+            messages.error(request, 'your quantity is not sufficient')
+        
+        return redirect('product_detail', pk)
+        
+        
     
     
         

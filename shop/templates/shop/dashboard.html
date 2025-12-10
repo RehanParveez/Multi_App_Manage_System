@@ -1,0 +1,21 @@
+{% extends 'university/base.html' %}
+{% block content %}
+<h2> Dashboard </h2>
+<ul>
+<li>Total Products: {{ product_stats.total_products }} </li>
+<li>Low Count: {{ product_stats.low_count }} </li>
+<li> Avg_Price: {{ product_stats.avg_price }} </li>
+<li> High Price: {{ product_stats.high_price }} </li>
+<li> Low_Price: {{ product_stats.low_price }}</li>
+<li> Low Stock {{ low_stock }} </li>
+</ul>
+
+<ul>
+    {% for o in orders %}
+    <li> {{ o.id }} {{ o.product.name }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
+
+
+
